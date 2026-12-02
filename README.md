@@ -9,16 +9,14 @@ notifications.
 
 ```yaml
 dependencies:
-  platform_local_notifications: ^4.0.0
+  platform_local_notifications: ^5.0.0
   # Only needed when constructing chat avatars:
-  v_platform: ^3.0.0
+  v_platform: ^4.0.0
 ```
 
-Version 4.0 requires Dart 3.13 and Flutter 3.47 or newer.
-It uses `flutter_local_notifications: ^22.3.3`, `flutter_cache_manager: ^3.5.0`,
-and `web: ^1.1.2`. All direct package and example dependencies use their latest
-stable versions. Flutter itself pins `material_color_utilities` and `test_api`;
-these are kept at the SDK-compatible versions without dependency overrides.
+Version 5.0.0 requires Flutter 3.50 or newer and Dart 3.14 through Dart 3.x.
+It uses `flutter_local_notifications: ^23.0.4`. See the
+[changelog](CHANGELOG.md) for the Flutter 3.50 migration.
 
 The package re-exports the native notification plugin. Calls made directly to
 that plugin now use named parameters; the `PlatformNotifier` facade remains
@@ -28,12 +26,13 @@ unchanged. See [MIGRATION_GUIDE.md](MIGRATION_GUIDE.md).
 
 The package itself uses Flutter foundation and native notification types without
 requiring Material or Cupertino widgets. Consumers can use either of Flutter's
-standalone design libraries. The example uses `material_ui: ^1.8.0`, and its
-regression suite also exercises the notification facade under
-`cupertino_ui: ^1.1.4`. No legacy `package:material_ui/material_ui.dart` or
-`package:cupertino_ui/cupertino_ui.dart` imports remain in maintained package/example code.
-A compatibility bridge is only needed if your own widget subtree contains
-unmigrated third-party widgets; the notification service does not need one.
+standalone design libraries. The example uses
+`package:material_ui/material_ui.dart`, and its widget tests exercise the
+notification facade under a `package:cupertino_ui/cupertino_ui.dart` app as
+well. See Flutter’s [Material and Cupertino migration guide][design-migration]
+when updating the UI of your own app.
+
+[design-migration]: https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui
 
 ## Platform capabilities
 
@@ -62,10 +61,11 @@ not establish browser permission or delivery support.
 
 ### Android
 
-Use Android API 24 or newer, compile SDK 36, Java 17, AGP 8.11.1 or newer,
+For this source checkout, use Android API 24 or newer, compile SDK 37 or newer,
+Java 17, AGP 9.1.1 or newer,
 and core library desugaring as required by
-[flutter_local_notifications 22.3.2](https://pub.dev/packages/flutter_local_notifications/versions/22.3.2).
-The example uses Gradle 9.3.1, AGP 9.1.0, and built-in Kotlin with Java 17.
+[flutter_local_notifications 23.0.4](https://pub.dev/packages/flutter_local_notifications/versions/23.0.4).
+The example uses Gradle 9.3.1, AGP 9.1.1, and built-in Kotlin with Java 17.
 
 Add this receiver inside your manifest's `<application>` for chat actions:
 

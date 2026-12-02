@@ -1,3 +1,18 @@
+# Flutter 3.50 migration for 5.0.0
+
+Use Flutter 3.50 or newer and Dart 3.14 through Dart 3.x with version 5.0.0.
+The notification facade continues to support either design system. UI code in
+the bundled example uses `material_ui`, and the example tests also cover a
+`cupertino_ui` host. Follow Flutter’s [design library migration guide](
+https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui)
+when updating your own UI.
+
+The re-exported native plugin upgrades to `flutter_local_notifications 23.0.4`.
+For Android, compile against SDK 37 or newer with AGP 9.1.1 or newer, Java 17,
+and core library desugaring. For Windows, the upstream plugin requires CMake
+3.14 or newer and a compiler with C++20 support. Public facade methods keep
+their signatures.
+
 # Migration to 4.0
 
 Update your toolchain to Dart 3.13 / Flutter 3.47 or newer. This update uses
@@ -109,7 +124,7 @@ Update your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  platform_local_notifications: ^2.0.0
+  platform_local_notifications: ^5.0.0
 ```
 
 ### Step 2: Update Imports

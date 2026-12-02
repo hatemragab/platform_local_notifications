@@ -1,9 +1,11 @@
-## Unreleased — Flutter 3.50 migration
+## 5.0.0 - 2026-12-02
 
-- Require Flutter 3.50 and Dart 3.14 or newer compatible versions.
-- Migrate maintained Material/Cupertino imports to `material_ui`/`cupertino_ui` where used and apply the official Dart fixes.
-- UI-facing theme and widget types now belong to the new design packages. Consumers must migrate together; legacy SDK `ThemeData`/`TextTheme` are distinct types. Treat this as a breaking release before publishing; no release is performed by this migration.
-- Development examples may use `pubspec_overrides.yaml` for migrated sibling packages. Release compatible dependency versions and update hosted constraints before independent distribution.
+- Require `v_platform ^4.0.0` from pub.dev.
+
+- Require Flutter 3.50 or newer and Dart 3.14 through Dart 3.x.
+- Update the native notification dependency to `flutter_local_notifications 23.0.4`. Its Android build requires compile SDK 37 and AGP 9.1.1. Its Windows backend requires CMake 3.14 and C++20.
+- Run the example on standalone `material_ui` and test the notification facade under both standalone design libraries. The facade remains independent of app design types.
+- Resolve the package and example from a standalone checkout using hosted dependencies.
 
 ## 4.0.0 - 2026-11-04
 

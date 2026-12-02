@@ -1,9 +1,9 @@
 # Notification demo
 
-Requires Dart 3.13 and Flutter 3.47 or newer. The UI uses the standalone
-`material_ui` package; widget tests also verify a `cupertino_ui` consumer.
-Apple runners use Swift Package Manager and UIScene; Android uses AGP 9
-built-in Kotlin.
+Requires Flutter 3.50 or newer and Dart 3.14 through Dart 3.x. The UI uses
+`material_ui`, and widget tests also verify a `cupertino_ui` consumer.
+The example uses the local `platform_local_notifications` package. Keep the
+workspace layout with `v_platform` beside it so the development override resolves.
 
 Demonstrates initialization, permission requests, standard/custom/chat
 notifications, cancellation, launch details, and action stream events.
@@ -13,10 +13,10 @@ Android chat actions fall back to standard notifications on other platforms.
 flutter pub get
 flutter test
 flutter run -d web-server --web-hostname 127.0.0.1 --web-port 8765
-flutter build web
-flutter build web --wasm
-flutter build apk --debug
 ```
+
+The Android runner uses compile SDK 37, AGP 9.1.1, built-in Kotlin, and Java 17.
+The Apple runners use Swift Package Manager and UIScene.
 
 Press **Request Permissions** before showing notifications. On web, use a
 supported desktop browser over HTTPS or localhost; page notifications do

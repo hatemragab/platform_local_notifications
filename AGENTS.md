@@ -37,6 +37,7 @@ Use `flutter_test`; files must end in `_test.dart`. Group tests by model, servic
 
 History mixes imperative subjects with prefixes such as `feat:` and `Refactor:`. Prefer concise subjects using `feat:`, `fix:`, `refactor:`, `docs:`, or `test:`; reserve `🚀 Release vX.Y.Z: ...` for releases. Pull requests should explain the change and platform impact, link issues, list validation commands, and include screenshots or recordings for example UI changes. Update user-facing docs and the changelog when applicable. Never commit credentials, signing material, build output, IDE metadata, or hand-edited generated registrants.
 
-## Local package migration dependencies
+## Package release dependencies
 
-The development overrides in `pubspec_overrides.yaml`, `example/pubspec_overrides.yaml` point to migrated sibling packages in the organized workspace. Keep the relative layout when developing this migration. Hosted releases may still expose legacy Material theme types. Before distributing a checkout independently, release compatible dependency versions and update its hosted constraints; do not publish local paths or force incompatible overrides.
+Use hosted dependencies for published packages. The example may depend on its
+own package through a relative path. Keep developer overrides local.
